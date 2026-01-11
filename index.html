@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Generator - Food Mood</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍳 Recipe Generator</h1>
+            <p class="tagline">Turn your ingredients into delicious recipes</p>
+        </header>
+
+        <main>
+            <!-- Step 1: Ingredient Input -->
+            <section id="ingredient-section" class="section active">
+                <h2>What ingredients do you have?</h2>
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="ingredient-input"
+                        placeholder="e.g., chicken, tomatoes, rice..."
+                        autocomplete="off"
+                    >
+                    <button id="add-ingredient-btn" class="btn btn-secondary">Add</button>
+                </div>
+                <div id="ingredients-list" class="ingredients-container"></div>
+                <button id="next-to-preferences" class="btn btn-primary" disabled>Continue</button>
+            </section>
+
+            <!-- Step 2: Preferences -->
+            <section id="preferences-section" class="section">
+                <h2>Recipe Preferences</h2>
+                <div class="form-group">
+                    <label for="cuisine-select">Cuisine Influence</label>
+                    <select id="cuisine-select">
+                        <option value="">Any cuisine</option>
+                        <option value="italian">Italian</option>
+                        <option value="mexican">Mexican</option>
+                        <option value="asian">Asian</option>
+                        <option value="mediterranean">Mediterranean</option>
+                        <option value="indian">Indian</option>
+                        <option value="american">American</option>
+                        <option value="french">French</option>
+                        <option value="thai">Thai</option>
+                        <option value="japanese">Japanese</option>
+                        <option value="middle-eastern">Middle Eastern</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="servings-input">Number of Servings</label>
+                    <input
+                        type="number"
+                        id="servings-input"
+                        min="1"
+                        max="12"
+                        value="2"
+                    >
+                </div>
+                <div class="button-group">
+                    <button id="back-to-ingredients" class="btn btn-secondary">Back</button>
+                    <button id="generate-recipe-btn" class="btn btn-primary">Generate Recipe</button>
+                </div>
+            </section>
+
+            <!-- Step 3: Recipe Display -->
+            <section id="recipe-section" class="section">
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Creating your perfect recipe...</p>
+                </div>
+
+                <div id="recipe-content" style="display: none;">
+                    <div class="recipe-header">
+                        <h2 id="recipe-title"></h2>
+                        <div class="recipe-meta">
+                            <span id="recipe-cuisine"></span>
+                            <span id="recipe-servings"></span>
+                        </div>
+                    </div>
+
+                    <!-- Macro Information -->
+                    <div class="macro-section">
+                        <h3>Nutritional Information (per serving)</h3>
+                        <div class="macro-bars">
+                            <div class="macro-item">
+                                <div class="macro-header">
+                                    <span class="macro-label">Protein</span>
+                                    <span class="macro-value" id="protein-value"></span>
+                                </div>
+                                <div class="macro-bar">
+                                    <div class="macro-fill protein" id="protein-bar"></div>
+                                </div>
+                                <span class="macro-percentage" id="protein-percentage"></span>
+                            </div>
+                            <div class="macro-item">
+                                <div class="macro-header">
+                                    <span class="macro-label">Carbs</span>
+                                    <span class="macro-value" id="carbs-value"></span>
+                                </div>
+                                <div class="macro-bar">
+                                    <div class="macro-fill carbs" id="carbs-bar"></div>
+                                </div>
+                                <span class="macro-percentage" id="carbs-percentage"></span>
+                            </div>
+                            <div class="macro-item">
+                                <div class="macro-header">
+                                    <span class="macro-label">Fat</span>
+                                    <span class="macro-value" id="fat-value"></span>
+                                </div>
+                                <div class="macro-bar">
+                                    <div class="macro-fill fat" id="fat-bar"></div>
+                                </div>
+                                <span class="macro-percentage" id="fat-percentage"></span>
+                            </div>
+                        </div>
+                        <div class="total-calories">
+                            <strong>Total Calories:</strong> <span id="total-calories"></span>
+                        </div>
+                    </div>
+
+                    <!-- Macro Adjustment Suggestions -->
+                    <div id="macro-suggestions" class="suggestions-section" style="display: none;">
+                        <h3>⚠️ Macro Balance Suggestions</h3>
+                        <div id="suggestions-content"></div>
+                    </div>
+
+                    <!-- Recipe Details -->
+                    <div class="recipe-details">
+                        <div class="ingredients-section">
+                            <h3>Ingredients</h3>
+                            <ul id="recipe-ingredients"></ul>
+                        </div>
+
+                        <div class="instructions-section">
+                            <h3>Instructions</h3>
+                            <ol id="recipe-instructions"></ol>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="start-over-btn" class="btn btn-secondary">Start Over</button>
+                        <button id="adjust-recipe-btn" class="btn btn-primary" style="display: none;">Adjust Recipe</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Made with 💚 for food lovers</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
